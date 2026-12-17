@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>CNCGEN · ICLR 2027 · Machining Process Planning and Toolpath Generation</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7285'/%3E%3Cpath d='M23 9H13L8 14v9h15' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=iclr27-2">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -16,19 +16,36 @@
     <div class="nav-shell">
       <a class="wordmark" href="#top" aria-label="CNCGEN home">CNC<span>GEN</span></a>
       <nav aria-label="Page sections"><a href="#demo">Demo</a><a href="#overview">Method</a><a href="#dataset">Dataset</a><a href="#results">Results</a></nav>
-      <a class="nav-paper" href="assets/CNCGEN_preprint.pdf">Preprint <span class="file-label">PDF</span></a>
+      <a class="nav-paper" href="assets/CNCGEN_preprint.pdf"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2.5H6A2 2 0 0 0 4 4.5v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11z"/><path d="M14 2.5v6h6M8.5 13h7m-7 4h5"/></svg>Preprint <span class="file-label">PDF</span></a>
     </div>
   </header>
   <main id="main">
     <section class="hero container" id="top">
       <p class="eyebrow">CNCGEN <span>/</span> Accepted at ICLR 2027</p>
       <h1>A Dataset and Framework for<br class="desktop-break"> Machining Process Planning and<br class="desktop-break"> Toolpath Generation from B-rep Models</h1>
-      <p class="authors">Xiaolei Zhou <span>·</span> Boyi Lin <span>·</span> Yuchao Feng <span>·</span> Jianwei Zheng</p>
+      <p class="authors">
+        <span>Xiaolei Zhou</span> <span>Boyi Lin</span> <span>Yuchao Feng</span> <span>Jianwei Zheng</span>
+      </p>
+      <p class="affiliation">Zhejiang University of Technology</p>
       <div class="resource-links">
-        <a class="button primary" href="assets/CNCGEN_preprint.pdf">Read the preprint <span>PDF</span></a>
-        <a class="button" href="https://openreview.net/forum?id=ZcTWawQepH" target="_blank" rel="noopener noreferrer">OpenReview</a>
-        <a class="button" href="https://huggingface.co/datasets/jimmy-zhou/CNCGEN" target="_blank" rel="noopener noreferrer">Dataset <span>Hugging Face</span></a>
-        <a class="button" href="#demo">Watch the demo</a>
+        <a class="button primary" href="assets/CNCGEN_preprint.pdf">
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2.5H6A2 2 0 0 0 4 4.5v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11z"/><path d="M14 2.5v6h6M8.5 13h7m-7 4h5"/></svg>
+          Preprint <span class="format">PDF</span>
+        </a>
+        <a class="button review-link" href="https://openreview.net/forum?id=ZcTWawQepH" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 16.5 2.5 19V5.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7z"/><path d="M21.5 9.5v12L18 18H10m-3.5-10h7m-7 3h4"/></svg>
+          OpenReview
+          <svg class="icon external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a class="button" href="https://huggingface.co/datasets/jimmy-zhou/CNCGEN" target="_blank" rel="noopener noreferrer" title="View the CNCGEN dataset on Hugging Face" aria-label="Dataset on Hugging Face">
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3.2"/><path d="M4 5.5v13c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2v-13M4 12c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2"/></svg>
+          Dataset
+          <svg class="icon external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a class="button" href="#demo">
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.6v6.8l5.5-3.4z" fill="currentColor" stroke-width="1.1"/></svg>
+          Watch demo
+        </a>
       </div>
       <p class="hero-summary">Discrete operation decisions and continuous tool motion,<br class="desktop-break"> connected by shared manufacturing objects and evolving stock.</p>
       <figure class="teaser">
@@ -63,7 +80,10 @@
         <aside class="release-card" aria-label="Current public dataset release">
           <p class="eyebrow">Public preview</p><h3>20 synthetic examples</h3>
           <p>CAD geometry and reference toolpaths. A format preview, not the full benchmark.</p>
-          <a class="button primary" href="https://huggingface.co/datasets/jimmy-zhou/CNCGEN/resolve/main/CNCGEN_synthetic_preview_v0.1.zip?download=true" rel="noopener noreferrer">Download samples <span>3.62 MB</span></a>
+          <a class="button primary" href="https://huggingface.co/datasets/jimmy-zhou/CNCGEN/resolve/main/CNCGEN_synthetic_preview_v0.1.zip?download=true" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+            Download samples <span>3.62 MB</span>
+          </a>
           <p><a href="https://huggingface.co/datasets/jimmy-zhou/CNCGEN" target="_blank" rel="noopener noreferrer">Dataset card, tools, and instructions</a></p>
         </aside>
       </div>
