@@ -21,7 +21,17 @@
   background: #91a9b6;
   border-radius: 50%;
 }
-.affiliation { margin-top: .28rem; color: var(--muted); font-size: .98rem; }
+.affiliation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .16rem 1.35rem;
+  margin-top: .34rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.affiliation span { white-space: nowrap; }
+.affiliation sup { color: #076d7d; font-weight: 700; line-height: 0; margin-right: .14em; }
 .resource-links {
   display: flex;
   justify-content: center;
@@ -126,3 +136,100 @@
 .qualitative-comparison{margin:1.7rem 0 2rem}.comparison-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}.comparison-panel{min-width:0;padding:.9rem .7rem .35rem;border:1px solid var(--line);border-radius:5px;background:#fff}.comparison-panel h3{font-size:1rem;text-align:center;margin:0 0 .5rem;line-height:1.4}.comparison-panel:last-child h3{color:var(--accent)}.comparison-crop{position:relative;width:100%;aspect-ratio:240/170;overflow:hidden}.comparison-crop img{position:absolute;width:916.666667%;max-width:none;height:auto;left:-325%;top:-2.941176%}.baseline-crop img{top:-102.941176%}.cncgen-crop img{top:-197.058824%}.qualitative-comparison figcaption{max-width:none;text-align:left;margin-top:.8rem}
 @media(max-width:600px){.comparison-panels{grid-template-columns:1fr;gap:.9rem}.comparison-panel{padding:.9rem}.comparison-crop{max-width:360px;margin-inline:auto}}
 .video-frame{position:relative}.demo-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.65rem;padding:.8rem 1.25rem;border:2px solid #fff;border-radius:999px;background:#087b8ef2;color:#fff;box-shadow:0 3px 18px #14263133;cursor:pointer;font-size:1rem;font-weight:650;line-height:1.3}.demo-start:hover{background:#056678}.demo-start:focus-visible{outline:3px solid #235db5;outline-offset:4px}.demo-start:disabled{cursor:wait;opacity:.85}.demo-start[hidden],.playback-status[hidden]{display:none}.playback-status{color:#913900}
+
+/* Authorship and navigation */
+.authors sup, .author-key b { color: #076d7d; font-weight: 700; }
+.authors sup { line-height: 0; margin-left: .1em; }
+.author-key {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1.25rem;
+  color: var(--muted); font-size: .83rem; margin-top: .45rem;
+}
+.author-key b { margin-right: .1rem; }
+.nav-shell nav a:hover, .nav-shell nav a:focus-visible { text-decoration: underline; text-underline-offset: .35rem; }
+.text-link, .phase-link, .demo-tools a { font-size: .9rem; font-weight: 600; color: #076a7c; }
+.demo-tools, .chapters, .cite-actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .65rem;
+}
+.demo-tools { justify-content: space-between; margin-top: 1.1rem; }
+.chapters[hidden], .copy-button[hidden] { display: none; }
+.chapters button {
+  padding: .55rem .95rem; background: white; border-radius: 7px; color: var(--ink);
+  border: 1px solid #c8dae0; font-size: .9rem; cursor: pointer; font-weight: 600;
+}
+.chapters button span { margin-right: .4rem; color: #086c7d; font: 600 .86rem var(--mono); }
+.chapters button:hover, .chapters button[aria-current="true"] {
+  background: #e3f4f5; border-color: #0b7889; color: #065766;
+}
+.video-frame video { aspect-ratio: 16/9; object-fit: contain; }
+.demo-start { white-space: nowrap; }
+
+/* The four release stages use a continuous line in reading order. */
+.roadmap {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+  list-style: none; padding: 0; margin: 2rem 0 .25rem;
+}
+.roadmap li {
+  display: flex; flex-direction: column; align-items: flex-start;
+  position: relative; padding: 1.8rem 1.55rem 0 0;
+}
+.roadmap li:last-child { padding-right: 0; }
+.roadmap li::before {
+  content: ""; position: absolute; top: 6px; left: 0;
+  width: 100%; height: 2px; background: #cddde3;
+}
+.roadmap li:last-child::before { display: none; }
+.roadmap li::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 10px; height: 10px;
+  border: 2px solid #879fae; border-radius: 50%; background: white;
+}
+.roadmap .available::after { background: #087b8e; border-color: #087b8e; box-shadow: 0 0 0 5px #e0f3f4; }
+.phase { font-size: .77rem; font-weight: 700; color: #516577; letter-spacing: .12em; text-transform: uppercase; }
+.available .phase { color: #076d7d; }
+.roadmap h3 { margin: .55rem 0 .72rem; font-size: 1.18rem; }
+.roadmap p, .citation-note { color: var(--muted); font-size: .95rem; }
+.roadmap p { margin-bottom: 1.1rem; }
+.phase-link, .phase-status { margin-top: auto; font-size: .855rem; line-height: 1.5; }
+.phase-status { color: #526574; font-weight: 600; }
+.phase-link { text-decoration: none; }
+.phase-link:hover { text-decoration: underline; }
+.cite-actions { gap: 1.2rem; }
+.cite-actions a { color: #bdeef0; font-size: .87rem; }
+.citation-box { border-radius: 9px; }
+.citation-box .copy-button { min-width: 7.5rem; font-weight: 600; padding-block: .4rem; }
+.citation-box pre { padding: 1.4rem; tab-size: 2; line-height: 1.8; }
+.citation-box :focus-visible { outline-color: #bdeef0; }
+@media (max-width: 64rem) {
+  .nav-shell { gap: 1.4rem; }
+  .nav-shell nav { gap: 1.15rem; }
+  .roadmap { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 2rem; }
+  .roadmap li:nth-child(even)::before { display: none; }
+}
+@media (max-width: 48rem) {
+  .nav-shell nav { gap: .85rem; }
+  .demo-tools { align-items: flex-start; gap: .9rem; }
+}
+@media (max-width: 40rem) {
+  html { scroll-padding-top: 7rem; }
+  .affiliation span { white-space: normal; }
+  .nav-shell { gap: .35rem; padding: .55rem 1rem .42rem; min-height: 0; justify-content: space-between; }
+  .nav-shell .wordmark { font-size: 1.22rem; }
+  .nav-shell nav { order: 3; width: 100%; gap: .3rem; justify-content: space-between; }
+  .nav-shell nav a { font-size: clamp(.73rem,3.35vw,.87rem); padding: .25rem 0; }
+  .nav-paper { display: inline-flex; min-height: 2rem; font-size: .8rem; padding: .3rem .7rem; }
+  .chapters { width: 100%; gap: .42rem; }
+  .chapters button { flex: 1 1 8rem; font-size: .84rem; padding-inline: .55rem; line-height: 1.35; }
+  .chapters button span { display: block; margin: .12rem 0 .32rem; }
+  .roadmap { display: block; margin-top: 1.7rem; }
+  .roadmap li { padding: 0 0 1.75rem 1.85rem; }
+  .roadmap li:last-child { padding-bottom: 0; }
+  .roadmap li::before, .roadmap li:nth-child(2)::before { display: block; left: 6px; height: 100%; width: 2px; }
+  .roadmap li::after { top: 3px; }
+  .roadmap h3 { margin: .25rem 0 .42rem; }
+  .roadmap p { margin-bottom: .5rem; }
+  .phase-status { position: absolute; right: 0; top: 0; font-size: .8rem; }
+  .citation-box .code-heading { flex-wrap: wrap; gap: .35rem; padding: .75rem; }
+  .cite-actions { gap: .8rem; }
+  .cite-actions a, .citation-box .copy-button { font-size: .8rem; }
+  .citation-box .copy-button { min-width: auto; padding: .4rem .6rem; }
+  .citation-box pre { font-size: .79rem; padding: 1rem; }
+}
